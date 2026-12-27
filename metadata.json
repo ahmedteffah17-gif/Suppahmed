@@ -1,0 +1,6 @@
+{
+  "name": "SUPERMARKET OS",
+  "description": "Enterprise-grade offline-first Supermarket ERP, POS, Inventory, Accounting & Business Intelligence System.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

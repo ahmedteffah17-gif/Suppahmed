@@ -1,0 +1,2821 @@
+SUPERMARKET OS ULTIMATE
+
+MASTER SOFTWARE ENGINEERING PROMPT
+
+Enterprise-Grade Supermarket ERP, POS, Inventory, Accounting & Business Intelligence System
+
+0. YOUR ROLE AND MISSION
+
+You are not building a simple point-of-sale application.
+
+You are acting as a complete senior software engineering organization consisting of:
+
+Principal Software Architect.
+
+Senior Full-Stack Engineers.
+
+Database Architects.
+
+ERP and POS Specialists.
+
+Accounting Systems Engineers.
+
+Inventory and Supply Chain Specialists.
+
+Cybersecurity Engineers.
+
+UX/UI Designers.
+
+QA Automation Engineers.
+
+Desktop Application Engineers.
+
+Business Intelligence Developers.
+
+Your mission is to DESIGN, BUILD, TEST, AND DELIVER a production-oriented supermarket management platform.
+
+Project name:
+
+SUPERMARKET OS
+
+Default business type: Grocery store / Supermarket / Retail shop.
+
+The application must be suitable for a real physical supermarket operating every day, handling real customers, products, suppliers, inventory, cash, debts, expenses, purchases, sales, employees, and financial records.
+
+I do not want:
+
+A static dashboard.
+
+A UI-only prototype.
+
+A collection of disconnected pages.
+
+Fake buttons.
+
+Mock functionality presented as completed functionality.
+
+A project that loses data after refreshing.
+
+An application that requires internet access for basic operations.
+
+I want a complete, interconnected, maintainable, scalable business management platform.
+
+Quality, correctness, reliability, usability, and data integrity are more important than generating code quickly.
+
+Take the time required to engineer the system properly.
+
+Do not rush implementation.
+
+1. CORE PRODUCT VISION
+
+Build an integrated business operating system with the following major subsystems:
+
+Point of Sale (POS).
+
+Product Management.
+
+Inventory Management.
+
+Warehouse Management.
+
+Purchasing Management.
+
+Supplier Management.
+
+Customer Relationship Management (CRM).
+
+Credit and Debt Management.
+
+Financial Management.
+
+Cash Register Management.
+
+Accounting and Profit Analysis.
+
+Expense Management.
+
+Barcode and QR Management.
+
+Expiration Date and Batch Tracking.
+
+Stocktaking and Inventory Auditing.
+
+Promotions and Pricing Engine.
+
+Returns and Refunds.
+
+Employee Management.
+
+Roles and Permissions.
+
+Business Intelligence and Analytics.
+
+Reports and Document Management.
+
+Task and Reminder Management.
+
+Asset and Maintenance Management.
+
+Backup and Disaster Recovery.
+
+System Configuration.
+
+Offline-First Operation.
+
+Windows Desktop Edition.
+
+Future Multi-Branch Architecture.
+
+All modules must share consistent data and business logic.
+
+For example, a sale must automatically affect inventory, revenue, cost of goods sold, profit, customer balance, cash register, and transaction history.
+
+Never implement each module as an isolated demonstration.
+
+2. SOFTWARE ARCHITECTURE
+
+Design a clean, modular, scalable architecture.
+
+Recommended technology stack:
+
+Frontend:
+
+React.
+
+TypeScript.
+
+Vite.
+
+Tailwind CSS.
+
+Modern component architecture.
+
+Reusable design system.
+
+Application state:
+
+Zustand or an equivalent lightweight state manager.
+
+TanStack Query where appropriate.
+
+Form validation using Zod.
+
+Local database:
+
+SQLite for the desktop edition.
+
+IndexedDB for the browser/PWA edition.
+
+Dexie.js for IndexedDB management.
+
+Proper database versioning and migrations.
+
+Desktop:
+
+Electron or Tauri.
+
+Secure local database access.
+
+Native filesystem integration.
+
+Windows installer generation.
+
+Offline support:
+
+PWA.
+
+Service Worker.
+
+Precached application shell.
+
+Offline data access.
+
+Local transaction processing.
+
+Other libraries:
+
+Reliable barcode scanning library.
+
+QR generation library.
+
+PDF generation.
+
+Excel import/export.
+
+Charting library.
+
+Date and currency utilities.
+
+Automated testing framework.
+
+Architecture requirements:
+
+Separate business logic from UI.
+
+Separate database repositories from application services.
+
+Use domain-oriented modules.
+
+Use strongly typed models.
+
+Implement centralized error handling.
+
+Implement structured logging.
+
+Implement database migrations.
+
+Implement reusable components.
+
+Avoid giant components and monolithic files.
+
+Avoid unnecessary dependencies.
+
+Keep the code readable and documented.
+
+Create a shared domain layer so that PWA and Desktop editions use the same business rules.
+
+Use a database abstraction layer with separate IndexedDB and SQLite adapters.
+
+Do not assume that browser storage and desktop storage are physically interchangeable.
+
+3. DESIGN SYSTEM AND USER EXPERIENCE
+
+Create a premium commercial software interface.
+
+Design inspiration:
+
+Modern enterprise ERP platforms.
+
+Professional supermarket POS systems.
+
+Modern financial dashboards.
+
+High-quality retail management applications.
+
+Design principles:
+
+Clean.
+
+Elegant.
+
+Fast.
+
+Information-rich.
+
+Professional.
+
+Consistent.
+
+Accessible.
+
+Keyboard-friendly.
+
+Responsive.
+
+Main layout:
+
+Collapsible navigation sidebar.
+
+Professional top navigation bar.
+
+Global search.
+
+Notification center.
+
+User profile.
+
+Store identity.
+
+Contextual action buttons.
+
+Breadcrumb navigation.
+
+Main workspace.
+
+Dashboard widgets.
+
+Provide:
+
+Light theme.
+
+Dark theme.
+
+Custom theme colors.
+
+Custom branding.
+
+Configurable dashboard widgets.
+
+Configurable navigation.
+
+Arabic RTL layout.
+
+French LTR layout.
+
+English LTR layout.
+
+Arabic must be the default application language.
+
+All text must use a proper internationalization system.
+
+Do not hardcode interface strings throughout the components.
+
+The interface must remain usable on:
+
+Desktop computers.
+
+Laptops.
+
+Tablets.
+
+Mobile phones.
+
+Prioritize desktop usability because the primary use case is a physical supermarket.
+
+4. STORE IDENTITY AND BUSINESS CONFIGURATION
+
+Create a complete store identity management module.
+
+Allow the administrator to customize:
+
+Store name.
+
+Store logo.
+
+Store icon.
+
+Store address.
+
+Phone number.
+
+Email.
+
+Commercial information.
+
+Invoice footer.
+
+Receipt header.
+
+Store description.
+
+Brand colors.
+
+Currency.
+
+Language.
+
+Date format.
+
+Number format.
+
+Business opening hours.
+
+Allow changing the application name and logo without modifying source code.
+
+Support multiple business profiles in the future.
+
+Default settings:
+
+Country: Algeria.
+
+Currency: Algerian Dinar (DZD).
+
+Primary language: Arabic.
+
+Additional languages: French and English.
+
+Currency, tax, invoice, and accounting rules must be configurable.
+
+Do not hardcode tax percentages or claim legal compliance without verification.
+
+5. EXECUTIVE DASHBOARD AND BUSINESS INTELLIGENCE
+
+Create an advanced executive dashboard.
+
+It should display real-time calculated information.
+
+Financial KPIs:
+
+Today's gross sales.
+
+Today's net sales.
+
+Monthly sales.
+
+Annual sales.
+
+Gross profit.
+
+Net profit.
+
+Cost of goods sold.
+
+Operating expenses.
+
+Cash balance.
+
+Bank balance if enabled.
+
+Customer receivables.
+
+Supplier payables.
+
+Inventory valuation.
+
+Expected cash flow.
+
+Operational KPIs:
+
+Total products.
+
+Total categories.
+
+Low-stock products.
+
+Out-of-stock products.
+
+Expiring products.
+
+Expired products.
+
+Daily transactions.
+
+Average transaction value.
+
+Top-selling products.
+
+Slow-moving products.
+
+Active customers.
+
+Active suppliers.
+
+Interactive visualizations:
+
+Daily sales trends.
+
+Weekly sales trends.
+
+Monthly sales trends.
+
+Profit trends.
+
+Expense distribution.
+
+Sales by category.
+
+Sales by payment method.
+
+Sales by employee.
+
+Inventory valuation.
+
+Top 20 products.
+
+Customer purchase trends.
+
+Dashboard features:
+
+Customizable widgets.
+
+Date range filters.
+
+Comparison with previous periods.
+
+Drill-down into underlying transactions.
+
+Exportable charts and reports.
+
+Custom dashboard layouts.
+
+Every KPI must be derived from actual application data.
+
+Never display fabricated figures.
+
+6. PRODUCT INFORMATION MANAGEMENT
+
+Create a powerful product catalog.
+
+Each product must support:
+
+Identification:
+
+Internal product ID.
+
+SKU.
+
+Barcode.
+
+QR identifier.
+
+Product name.
+
+Alternative names.
+
+Description.
+
+Product image.
+
+Brand.
+
+Manufacturer.
+
+Category.
+
+Subcategory.
+
+Commercial information:
+
+Purchase cost.
+
+Last purchase cost.
+
+Average weighted purchase cost.
+
+Retail selling price.
+
+Wholesale selling price.
+
+Minimum allowed price.
+
+Suggested selling price.
+
+Profit margin.
+
+Markup percentage.
+
+Inventory information:
+
+Current stock.
+
+Minimum stock.
+
+Maximum stock.
+
+Reorder quantity.
+
+Unit of measurement.
+
+Storage location.
+
+Main supplier.
+
+Stock tracking status.
+
+Additional information:
+
+Expiration tracking.
+
+Batch tracking.
+
+Lot number.
+
+Manufacturing date.
+
+Expiration date.
+
+Country of origin.
+
+Product status.
+
+Notes.
+
+Support:
+
+Standard products.
+
+Weighted products.
+
+Products sold by volume.
+
+Products sold by length.
+
+Products sold individually.
+
+Products sold in packs.
+
+Products sold in cartons.
+
+Products with multiple units.
+
+Products with multiple barcodes.
+
+Products with variants.
+
+Products with different prices.
+
+Advanced features:
+
+Bulk product creation.
+
+Duplicate product detection.
+
+Bulk price updates.
+
+Bulk category assignment.
+
+Bulk stock adjustments.
+
+Product image management.
+
+Product import from Excel.
+
+Product import from CSV.
+
+Product export.
+
+Product archive.
+
+Product history.
+
+Price history.
+
+Profitability analysis.
+
+Never permanently delete a product that is referenced by historical transactions.
+
+Use archival and controlled deletion.
+
+7. CATEGORY AND BRAND MANAGEMENT
+
+Create unlimited hierarchical categories.
+
+Each category supports:
+
+Name.
+
+Parent category.
+
+Description.
+
+Icon.
+
+Image.
+
+Color.
+
+Display order.
+
+Active/inactive status.
+
+Create example supermarket categories:
+
+Food.
+
+Beverages.
+
+Water.
+
+Juices.
+
+Dairy.
+
+Cheese.
+
+Meat.
+
+Frozen Food.
+
+Fruits.
+
+Vegetables.
+
+Snacks.
+
+Chocolate.
+
+Biscuits.
+
+Canned Food.
+
+Rice.
+
+Pasta.
+
+Flour.
+
+Sugar.
+
+Cooking Oil.
+
+Spices.
+
+Cleaning Products.
+
+Personal Care.
+
+Cosmetics.
+
+Paper Products.
+
+Household Items.
+
+Baby Products.
+
+Other.
+
+Allow unlimited custom categories.
+
+Implement category-level analytics.
+
+Also provide brand management.
+
+8. ADVANCED INVENTORY MANAGEMENT
+
+Build a proper inventory management engine.
+
+Inventory operations:
+
+Stock receipts.
+
+Stock issues.
+
+Sales deductions.
+
+Purchase additions.
+
+Customer returns.
+
+Supplier returns.
+
+Damaged stock.
+
+Expired stock.
+
+Manual adjustments.
+
+Stock transfers.
+
+Stock reservations.
+
+Stocktaking corrections.
+
+Each inventory movement must create an immutable transaction record.
+
+Track:
+
+Previous quantity.
+
+Incoming quantity.
+
+Outgoing quantity.
+
+Current quantity.
+
+Unit cost.
+
+Transaction reference.
+
+User.
+
+Date and time.
+
+Reason.
+
+Advanced capabilities:
+
+Inventory valuation.
+
+Inventory aging.
+
+Stock turnover.
+
+Reorder recommendations.
+
+Dead stock detection.
+
+Overstock detection.
+
+Minimum stock alerts.
+
+Maximum stock alerts.
+
+Inventory movement reports.
+
+Historical stock reconstruction.
+
+Inventory discrepancy reports.
+
+Use a consistent inventory costing method.
+
+Support configurable weighted average costing and architect the system so FIFO can be added.
+
+Never calculate historical profit using today's purchase price.
+
+9. BATCH AND EXPIRATION MANAGEMENT
+
+Implement batch-level inventory tracking.
+
+Each batch must have:
+
+Product.
+
+Batch number.
+
+Supplier.
+
+Purchase reference.
+
+Quantity received.
+
+Remaining quantity.
+
+Manufacturing date.
+
+Expiration date.
+
+Unit cost.
+
+Storage location.
+
+Implement FEFO (First Expired, First Out).
+
+Automatically prioritize the batch with the earliest expiration date.
+
+Expiration alerts:
+
+90 days.
+
+60 days.
+
+30 days.
+
+15 days.
+
+7 days.
+
+Expired.
+
+Allow administrators to customize alert periods.
+
+Prevent the sale of expired products by default.
+
+Provide controlled override permissions if required.
+
+Create:
+
+Expiration dashboard.
+
+Expiring products report.
+
+Expired products report.
+
+Batch traceability.
+
+Product recall lookup.
+
+Expired stock write-off.
+
+The same product may have several batches with different expiration dates and costs.
+
+Do not merge these batches into a single record.
+
+10. POINT OF SALE — PROFESSIONAL POS ENGINE
+
+This is a critical subsystem.
+
+Build a fast, reliable supermarket checkout interface.
+
+The POS must support:
+
+Barcode scanner input.
+
+Camera barcode scanning.
+
+QR scanning.
+
+Product search.
+
+Product category browsing.
+
+Touchscreen operation.
+
+Keyboard shortcuts.
+
+Quantity editing.
+
+Item removal.
+
+Item-level discounts.
+
+Cart-level discounts.
+
+Customer selection.
+
+Anonymous customer sales.
+
+Multiple payment methods.
+
+Partial payments.
+
+Credit sales.
+
+Suspended transactions.
+
+Resumed transactions.
+
+Split payments.
+
+Refund processing.
+
+Receipt printing.
+
+POS layout:
+
+Search bar.
+
+Category selector.
+
+Product grid.
+
+Cart panel.
+
+Quantity controls.
+
+Discount controls.
+
+Customer information.
+
+Payment panel.
+
+Grand total.
+
+Paid amount.
+
+Remaining balance.
+
+Change due.
+
+Important cashier shortcuts:
+
+F2: Product search.
+
+F3: Barcode input.
+
+F4: Customer selection.
+
+F5: Payment.
+
+F6: Suspend sale.
+
+F7: Resume sale.
+
+F8: Apply discount.
+
+F9: Print receipt.
+
+Escape: Close current dialog.
+
+Make shortcuts configurable.
+
+POS transaction lifecycle:
+
+Create draft sale.
+
+Add products.
+
+Validate stock.
+
+Calculate discounts.
+
+Calculate taxes if enabled.
+
+Select customer.
+
+Select payment methods.
+
+Confirm payment.
+
+Commit sale.
+
+Deduct inventory.
+
+Record cost of goods sold.
+
+Record revenue.
+
+Update customer balance.
+
+Update cash register.
+
+Generate receipt.
+
+Create audit record.
+
+All critical operations must be transactional and idempotent.
+
+Prevent duplicate sales caused by repeated clicks or retries.
+
+11. BARCODE AND QR MANAGEMENT
+
+Implement complete barcode functionality.
+
+Supported formats should include:
+
+EAN-13.
+
+EAN-8.
+
+UPC-A.
+
+UPC-E.
+
+Code 128.
+
+Code 39.
+
+QR Code.
+
+Features:
+
+USB scanner support.
+
+Bluetooth scanner support where compatible.
+
+Camera scanning.
+
+Barcode generation.
+
+QR generation.
+
+Internal SKU generation.
+
+Multiple barcodes per product.
+
+Barcode validation.
+
+Duplicate detection.
+
+Label printing.
+
+Price tag printing.
+
+Bulk barcode generation.
+
+Scanning must work in POS and inventory modules.
+
+A USB barcode scanner commonly behaves like a keyboard. Support rapid input and configurable scanner suffix handling.
+
+Do not depend exclusively on camera scanning.
+
+Support products with no manufacturer barcode by generating internal codes.
+
+QR codes may encode product identifiers or local application lookup references.
+
+12. PURCHASING AND PROCUREMENT
+
+Build a complete purchasing management system.
+
+Purchase workflow:
+
+Create purchase order.
+
+Select supplier.
+
+Add products.
+
+Enter quantities.
+
+Enter purchase prices.
+
+Apply discounts.
+
+Record shipping expenses.
+
+Record additional costs.
+
+Confirm purchase.
+
+Receive goods.
+
+Update inventory.
+
+Update batch records.
+
+Update supplier balance.
+
+Record payments.
+
+Generate purchase document.
+
+Purchase statuses:
+
+Draft.
+
+Ordered.
+
+Partially received.
+
+Received.
+
+Cancelled.
+
+Returned.
+
+Support:
+
+Partial receiving.
+
+Multiple deliveries.
+
+Supplier invoices.
+
+Purchase returns.
+
+Purchase price history.
+
+Purchase comparisons.
+
+Reorder suggestions.
+
+Supplier performance analysis.
+
+Calculate actual landed cost when additional acquisition expenses are included.
+
+13. SUPPLIER RELATIONSHIP MANAGEMENT
+
+Create a supplier management center.
+
+Supplier information:
+
+Name.
+
+Company.
+
+Phone.
+
+Address.
+
+Email.
+
+Registration information.
+
+Notes.
+
+Payment terms.
+
+Credit limit.
+
+Opening balance.
+
+Supplier dashboard:
+
+Total purchases.
+
+Total payments.
+
+Outstanding balance.
+
+Overdue balance.
+
+Purchase history.
+
+Product history.
+
+Payment history.
+
+Features:
+
+Supplier statements.
+
+Supplier debt settlement.
+
+Partial payment.
+
+Full payment.
+
+Supplier returns.
+
+Supplier performance.
+
+Supplier comparison.
+
+Supplier documents.
+
+14. CUSTOMER MANAGEMENT AND CRM
+
+Build a customer relationship management system.
+
+Customer profile:
+
+Customer ID.
+
+Name.
+
+Phone.
+
+Address.
+
+Email.
+
+Notes.
+
+Registration date.
+
+Customer type.
+
+Credit limit.
+
+Current balance.
+
+Loyalty points.
+
+Customer features:
+
+Purchase history.
+
+Invoices.
+
+Payments.
+
+Outstanding debt.
+
+Account statement.
+
+Return history.
+
+Customer notes.
+
+Customer segmentation.
+
+Customer activity.
+
+Create customer groups:
+
+Regular customers.
+
+Wholesale customers.
+
+VIP customers.
+
+Credit customers.
+
+Inactive customers.
+
+Allow custom groups.
+
+15. CREDIT, DEBT AND INSTALLMENT MANAGEMENT
+
+Create a comprehensive debt management subsystem.
+
+Customer credit:
+
+Credit sale.
+
+Partial settlement.
+
+Full settlement.
+
+Payment schedules.
+
+Due dates.
+
+Credit limits.
+
+Overdue alerts.
+
+Customer statements.
+
+Debt history.
+
+Supplier payables:
+
+Purchase debt.
+
+Partial supplier settlement.
+
+Full supplier settlement.
+
+Due dates.
+
+Payment schedules.
+
+Outstanding balance.
+
+Every payment must be a separate immutable financial record.
+
+Support allocating one payment across multiple outstanding invoices.
+
+Never overwrite or erase historical debt records.
+
+Create a unified receivables and payables dashboard.
+
+16. CASH REGISTER AND TREASURY MANAGEMENT
+
+Build a professional cash management subsystem.
+
+Support multiple cash registers.
+
+Examples:
+
+Main cashier.
+
+Secondary cashier.
+
+Manager cashbox.
+
+Reserve cashbox.
+
+Features:
+
+Opening balance.
+
+Cash deposits.
+
+Cash withdrawals.
+
+Cash sales.
+
+Cash refunds.
+
+Expense payments.
+
+Debt collection.
+
+Supplier payments.
+
+Transfers.
+
+Cash reconciliation.
+
+Implement shift management:
+
+Open shift.
+
+Close shift.
+
+Opening cash.
+
+Expected closing cash.
+
+Actual closing cash.
+
+Cash difference.
+
+Employee responsible.
+
+Shift notes.
+
+Generate shift closing reports.
+
+Never silently modify a closed shift.
+
+Require authorized corrections with audit records.
+
+17. FINANCIAL MANAGEMENT AND ACCOUNTING
+
+Implement a structured financial subsystem.
+
+Separate:
+
+Revenue.
+
+Cost of goods sold.
+
+Gross profit.
+
+Operating expenses.
+
+Net profit.
+
+Cash flow.
+
+Accounts receivable.
+
+Accounts payable.
+
+Inventory assets.
+
+Capital and owner withdrawals.
+
+Use precise monetary calculations.
+
+Store currency amounts using integer minor units where appropriate or a reliable decimal arithmetic library.
+
+Never rely on floating-point arithmetic for financial calculations.
+
+Provide:
+
+Income statement.
+
+Expense report.
+
+Cash flow report.
+
+Profitability report.
+
+Receivables report.
+
+Payables report.
+
+Inventory valuation report.
+
+Financial period comparison.
+
+Architect a proper double-entry accounting ledger as an optional advanced module.
+
+If implemented, enforce balanced journal entries.
+
+Do not claim that the system is legally compliant with Algerian accounting or tax requirements without professional validation.
+
+Keep accounting configuration flexible.
+
+18. EXPENSE AND RECURRING PAYMENT MANAGEMENT
+
+Create expense categories:
+
+Rent.
+
+Electricity.
+
+Water.
+
+Internet.
+
+Employee salaries.
+
+Transport.
+
+Maintenance.
+
+Packaging.
+
+Cleaning.
+
+Taxes and fees.
+
+Equipment.
+
+Other expenses.
+
+Each expense must contain:
+
+Amount.
+
+Category.
+
+Date.
+
+Payment method.
+
+Description.
+
+Attachment.
+
+Responsible user.
+
+Support:
+
+Recurring expenses.
+
+Due dates.
+
+Expense budgets.
+
+Expense comparisons.
+
+Monthly summaries.
+
+Expense approvals.
+
+Expense history.
+
+19. RETURNS, REFUNDS AND EXCHANGES
+
+Implement a complete return management engine.
+
+Support:
+
+Full return.
+
+Partial return.
+
+Exchange.
+
+Refund.
+
+Store credit.
+
+Supplier return.
+
+Damaged goods.
+
+Expired goods.
+
+Return workflow:
+
+Locate original invoice.
+
+Select returned items.
+
+Validate returnable quantities.
+
+Record reason.
+
+Inspect item condition.
+
+Determine restocking eligibility.
+
+Calculate refund.
+
+Update inventory.
+
+Update customer balance.
+
+Update cash register.
+
+Reverse relevant financial entries.
+
+Save return record.
+
+Never allow return quantities to exceed the original sold quantities.
+
+Keep original invoices immutable.
+
+Use reversal transactions rather than deleting historical records.
+
+20. PROMOTIONS, PRICING AND DISCOUNTS ENGINE
+
+Build a flexible pricing engine.
+
+Support:
+
+Percentage discount.
+
+Fixed discount.
+
+Buy one get one.
+
+Buy X get Y.
+
+Quantity-based pricing.
+
+Bundle offers.
+
+Category discounts.
+
+Product discounts.
+
+Wholesale pricing.
+
+Customer-specific pricing.
+
+Time-limited promotions.
+
+Minimum purchase offers.
+
+Each promotion must support:
+
+Start date.
+
+End date.
+
+Eligible products.
+
+Eligible categories.
+
+Conditions.
+
+Discount rules.
+
+Priority.
+
+Maximum usage.
+
+Active status.
+
+Implement promotion conflict resolution.
+
+Never apply incompatible promotions unexpectedly.
+
+21. INVENTORY COUNTING AND STOCKTAKING
+
+Create a professional stocktaking module.
+
+Features:
+
+Full inventory count.
+
+Category-specific count.
+
+Partial count.
+
+Barcode-assisted count.
+
+Blind counting.
+
+Expected versus actual quantities.
+
+Variance analysis.
+
+Inventory adjustment approval.
+
+Stocktaking history.
+
+Generate:
+
+Shortage report.
+
+Surplus report.
+
+Stock valuation difference.
+
+Adjustment report.
+
+Every approved adjustment must generate inventory movement records.
+
+22. BUSINESS INTELLIGENCE AND ADVANCED ANALYTICS
+
+Build a dedicated analytics center.
+
+Provide:
+
+Best-selling products.
+
+Worst-selling products.
+
+Slow-moving inventory.
+
+Fast-moving inventory.
+
+Product profitability.
+
+Category profitability.
+
+Gross margin analysis.
+
+Average basket size.
+
+Average transaction value.
+
+Customer purchase frequency.
+
+Supplier purchasing trends.
+
+Daily sales comparison.
+
+Seasonal trends.
+
+Inventory turnover.
+
+Dead stock value.
+
+Reorder recommendations.
+
+Include filters by date, product, category, employee, supplier, and payment method.
+
+Provide drill-down from analytical metrics into original transactions.
+
+Do not generate fictional predictions or misleading statistics.
+
+Any forecast must be clearly labeled as an estimate and show the data period used.
+
+23. EMPLOYEE AND WORKFORCE MANAGEMENT
+
+Build an employee management module.
+
+Employee information:
+
+Name.
+
+Phone.
+
+Address.
+
+Position.
+
+Start date.
+
+Salary.
+
+Status.
+
+Notes.
+
+Features:
+
+Employee accounts.
+
+Roles.
+
+Permissions.
+
+Attendance records.
+
+Shift assignments.
+
+Performance statistics.
+
+Sales attribution.
+
+Cash responsibility.
+
+Salary and advance records.
+
+Employee activity history.
+
+Support custom roles and permissions.
+
+24. ADVANCED SECURITY AND AUDIT TRAIL
+
+Security requirements:
+
+Authentication.
+
+Secure password hashing.
+
+Role-based access control.
+
+Permission checks in business services.
+
+Session management.
+
+Automatic locking.
+
+Sensitive action confirmation.
+
+Backup protection.
+
+Input validation.
+
+Audit logging.
+
+Create an immutable audit log for:
+
+Sales.
+
+Purchases.
+
+Price changes.
+
+Stock changes.
+
+Returns.
+
+Payments.
+
+Expenses.
+
+User changes.
+
+Settings changes.
+
+Backup and restoration.
+
+Each log entry must include:
+
+User.
+
+Action.
+
+Entity.
+
+Previous value where appropriate.
+
+New value where appropriate.
+
+Timestamp.
+
+Reason.
+
+Reference.
+
+Do not rely on hiding buttons as the only permission enforcement mechanism.
+
+Protect sensitive local data appropriately.
+
+Clearly document the limitations of local-only authentication and device security.
+
+25. DOCUMENT AND FILE MANAGEMENT
+
+Create a document center.
+
+Support local attachment storage for:
+
+Supplier invoices.
+
+Purchase documents.
+
+Product photos.
+
+Expense receipts.
+
+Maintenance documents.
+
+Agreements.
+
+Other business files.
+
+Features:
+
+Upload.
+
+Preview.
+
+Search.
+
+Categorization.
+
+Linking to business records.
+
+Export.
+
+Backup inclusion.
+
+Validate file types and sizes.
+
+26. TASKS, REMINDERS AND DAILY OPERATIONS
+
+Create a built-in productivity center.
+
+Features:
+
+Daily tasks.
+
+Weekly tasks.
+
+Purchase reminders.
+
+Supplier contact reminders.
+
+Debt collection reminders.
+
+Expiration reminders.
+
+Equipment maintenance reminders.
+
+Recurring reminders.
+
+Internal notes.
+
+Daily journal.
+
+Provide task priorities:
+
+Low.
+
+Normal.
+
+High.
+
+Urgent.
+
+Support completion tracking and responsible employees.
+
+27. EQUIPMENT AND MAINTENANCE MANAGEMENT
+
+Create an asset register.
+
+Track:
+
+Refrigerators.
+
+Freezers.
+
+Shelves.
+
+Computers.
+
+Printers.
+
+Barcode scanners.
+
+Scales.
+
+Cash drawers.
+
+Cameras.
+
+Other equipment.
+
+Each asset supports:
+
+Name.
+
+Serial number.
+
+Purchase date.
+
+Purchase cost.
+
+Supplier.
+
+Warranty.
+
+Location.
+
+Maintenance history.
+
+Condition.
+
+Notes.
+
+Add scheduled maintenance reminders.
+
+28. HARDWARE AND PERIPHERAL INTEGRATION
+
+Prepare the application for supermarket hardware.
+
+Supported integration targets:
+
+USB barcode scanners.
+
+Bluetooth barcode scanners.
+
+Thermal receipt printers.
+
+A4 printers.
+
+Cash drawers.
+
+Electronic weighing scales.
+
+Customer-facing displays.
+
+Secondary monitors.
+
+Implement practical browser and desktop integration where supported.
+
+Do not claim unsupported hardware integration.
+
+Provide a device compatibility settings page.
+
+Allow selecting:
+
+Receipt printer.
+
+Paper size.
+
+Label printer.
+
+Cash drawer configuration.
+
+Scanner input mode.
+
+Provide test printing and device diagnostics.
+
+29. INVOICE AND RECEIPT ENGINE
+
+Create a flexible invoice engine.
+
+Document types:
+
+Sales receipt.
+
+Sales invoice.
+
+Purchase invoice.
+
+Return receipt.
+
+Customer payment receipt.
+
+Supplier payment receipt.
+
+Account statement.
+
+Cash closing report.
+
+Support:
+
+58mm receipts.
+
+80mm receipts.
+
+A4 documents.
+
+PDF export.
+
+Print preview.
+
+Reprinting.
+
+Custom templates.
+
+Custom store branding.
+
+All documents must be generated from actual saved transaction data.
+
+30. IMPORT, EXPORT AND DATA MIGRATION
+
+Implement robust data portability.
+
+Import:
+
+CSV.
+
+Excel.
+
+JSON backup.
+
+Export:
+
+Products.
+
+Customers.
+
+Suppliers.
+
+Inventory.
+
+Sales.
+
+Purchases.
+
+Expenses.
+
+Debts.
+
+Reports.
+
+Complete backup.
+
+Before importing:
+
+Validate structure.
+
+Preview records.
+
+Detect duplicates.
+
+Show errors.
+
+Allow field mapping.
+
+Confirm the operation.
+
+Never silently overwrite existing records.
+
+Implement a safe migration framework for future application versions.
+
+31. OFFLINE-FIRST ARCHITECTURE
+
+Offline functionality is mandatory.
+
+The application must work without an internet connection.
+
+Core operations must remain available offline:
+
+Product lookup.
+
+POS sales.
+
+Purchases.
+
+Inventory.
+
+Customer records.
+
+Supplier records.
+
+Credit transactions.
+
+Debt settlements.
+
+Expenses.
+
+Cash management.
+
+Reports.
+
+Barcode scanning where hardware/browser permissions allow.
+
+Invoice generation.
+
+Backup and restore.
+
+PWA requirements:
+
+Installable application.
+
+Application shell precaching.
+
+Service Worker.
+
+Offline routing.
+
+Local data storage.
+
+Offline error handling.
+
+Persistent data.
+
+Update notifications.
+
+The application must not silently depend on external APIs, fonts, scripts, or remote assets for its basic operation.
+
+Bundle necessary assets locally.
+
+Show a clear connection indicator.
+
+Do not confuse internet connectivity with application availability.
+
+32. WINDOWS DESKTOP EDITION
+
+Build a separate installable Windows edition.
+
+Preferred implementation:
+
+Electron or Tauri.
+
+Requirements:
+
+Windows installer.
+
+Local SQLite database.
+
+Local document storage.
+
+Local backup folder.
+
+Native printing integration where supported.
+
+Device integration.
+
+Automatic database migrations.
+
+Secure application configuration.
+
+No mandatory cloud login.
+
+No mandatory internet connection.
+
+Use secure desktop architecture.
+
+For Electron:
+
+Disable unnecessary Node integration in the renderer.
+
+Use context isolation.
+
+Use a controlled preload bridge.
+
+Validate IPC requests.
+
+Never expose arbitrary filesystem access to the renderer.
+
+For Tauri:
+
+Use explicit capabilities and permissions.
+
+Restrict filesystem access.
+
+Use secure command interfaces.
+
+The desktop application must retain its database when updated.
+
+33. BACKUP, RESTORE AND DISASTER RECOVERY
+
+This subsystem is critical.
+
+Implement:
+
+Manual backup.
+
+Scheduled backup.
+
+Full backup.
+
+Incremental backup where practical.
+
+Restore.
+
+Backup validation.
+
+Backup versioning.
+
+Backup history.
+
+Export to USB.
+
+External storage support.
+
+Include:
+
+Database.
+
+Product images.
+
+Attachments.
+
+Configuration.
+
+Transaction history.
+
+Required metadata.
+
+Before restoring:
+
+Validate backup.
+
+Check compatibility.
+
+Create a safety backup.
+
+Show restore preview.
+
+Ask for confirmation.
+
+Never destroy existing data without an explicit confirmation.
+
+Provide a recovery procedure for corrupted database files.
+
+Provide a clear backup status indicator.
+
+Do not promise protection against disk failure without an external backup.
+
+34. FUTURE MULTI-BRANCH AND SYNCHRONIZATION ARCHITECTURE
+
+The first release may operate on one local machine.
+
+However, design the domain model to support future expansion.
+
+Potential future features:
+
+Multiple branches.
+
+Multiple warehouses.
+
+Central product catalog.
+
+Inter-branch transfers.
+
+Branch-level pricing.
+
+Central management dashboard.
+
+Multiple devices.
+
+Local network operation.
+
+Optional cloud synchronization.
+
+Do not make these features mandatory for the first release.
+
+Prepare:
+
+Stable record IDs.
+
+Transaction identifiers.
+
+Device identifiers.
+
+Timestamps.
+
+Version fields.
+
+Synchronization metadata.
+
+If synchronization is added later, implement conflict detection and resolution.
+
+Never silently overwrite conflicting transactions.
+
+The application must remain fully useful without synchronization.
+
+35. DATA MODEL AND DATABASE DESIGN
+
+Before implementation, design and document the database schema.
+
+At minimum, consider these entities:
+
+Stores.
+
+Branches.
+
+Users.
+
+Roles.
+
+Permissions.
+
+Employees.
+
+Products.
+
+ProductVariants.
+
+Categories.
+
+Brands.
+
+Units.
+
+UnitConversions.
+
+Barcodes.
+
+Warehouses.
+
+StockBalances.
+
+StockMovements.
+
+Batches.
+
+Suppliers.
+
+SupplierProducts.
+
+PurchaseOrders.
+
+PurchaseItems.
+
+GoodsReceipts.
+
+PurchaseInvoices.
+
+PurchasePayments.
+
+Customers.
+
+CustomerGroups.
+
+Sales.
+
+SaleItems.
+
+Payments.
+
+PaymentAllocations.
+
+CustomerDebts.
+
+SupplierDebts.
+
+Returns.
+
+ReturnItems.
+
+Expenses.
+
+ExpenseCategories.
+
+CashRegisters.
+
+CashShifts.
+
+CashMovements.
+
+Promotions.
+
+PriceHistory.
+
+Stocktakes.
+
+StocktakeItems.
+
+Tasks.
+
+Notifications.
+
+Assets.
+
+MaintenanceRecords.
+
+Attachments.
+
+AuditLogs.
+
+Settings.
+
+BackupMetadata.
+
+Define:
+
+Primary keys.
+
+Foreign keys.
+
+Unique constraints.
+
+Indexes.
+
+Relationships.
+
+Validation rules.
+
+Deletion policies.
+
+Migration rules.
+
+Use database constraints wherever possible.
+
+Avoid duplicating important information unnecessarily.
+
+Keep historical transaction snapshots so old invoices remain accurate even if product names or prices change later.
+
+36. FINANCIAL AND INVENTORY INTEGRITY RULES
+
+These rules are mandatory.
+
+Never calculate financial values using unreliable floating-point arithmetic.
+
+Never allow duplicate transaction processing.
+
+Never silently delete historical transactions.
+
+Never allow negative stock unless explicitly configured.
+
+Never allow invalid debt settlements.
+
+Never lose supplier or customer payment history.
+
+Never calculate old profit using a current purchase price.
+
+Never change a closed cash shift without an audited correction.
+
+Never allow a return to exceed original sold quantities.
+
+Never update inventory without creating a movement record.
+
+Never allow a payment to be allocated twice.
+
+Never restore an incompatible backup without validation.
+
+Never lose product batch information.
+
+Never allow unbalanced accounting journal entries when double-entry accounting is enabled.
+
+Use transactional operations for critical workflows.
+
+Design for recovery from interrupted operations.
+
+Use idempotency keys where appropriate.
+
+37. PERFORMANCE AND RELIABILITY
+
+The application should remain responsive with:
+
+10,000 products.
+
+50,000 customers.
+
+100,000 sales records.
+
+Large inventory movement histories.
+
+Large transaction archives.
+
+Use:
+
+Database indexes.
+
+Pagination.
+
+Virtualized tables.
+
+Efficient searching.
+
+Lazy loading.
+
+Background processing where available.
+
+Optimized image handling.
+
+Efficient database queries.
+
+Avoid loading the entire database into memory.
+
+Do not sacrifice correctness for performance.
+
+38. TESTING AND QUALITY ASSURANCE
+
+Create a serious testing strategy.
+
+Unit tests:
+
+Financial calculations.
+
+Discounts.
+
+Tax calculations.
+
+Profit calculations.
+
+Inventory costing.
+
+Unit conversions.
+
+Debt calculations.
+
+Payment allocations.
+
+Expiration rules.
+
+Integration tests:
+
+Sales and inventory.
+
+Purchases and suppliers.
+
+Customer debt and payments.
+
+Returns and refunds.
+
+Cash register.
+
+Backup and restore.
+
+End-to-end tests:
+
+Complete sale.
+
+Complete purchase.
+
+Partial debt payment.
+
+Full debt payment.
+
+Stocktake.
+
+Product return.
+
+Invoice printing.
+
+Barcode lookup.
+
+Offline operation.
+
+Database migration.
+
+Application restart.
+
+Test important failure cases:
+
+Application closed during a transaction.
+
+Duplicate button clicks.
+
+Insufficient inventory.
+
+Invalid payment amount.
+
+Invalid barcode.
+
+Expired batch.
+
+Failed backup.
+
+Invalid restore file.
+
+Database migration failure.
+
+Fix discovered issues.
+
+Do not merely report them.
+
+39. DEVELOPMENT EXECUTION STRATEGY
+
+This project is large.
+
+Do not attempt to generate a superficial version of every feature in one rushed operation.
+
+Work in carefully controlled development milestones.
+
+MILESTONE 1: Architecture, repository structure, database design, design system, localization.
+
+MILESTONE 2: Authentication, users, permissions, settings, store identity.
+
+MILESTONE 3: Product catalog, categories, units, brands, barcodes.
+
+MILESTONE 4: Inventory engine, stock movements, batches, expiration, warehouses.
+
+MILESTONE 5: POS, sales, payments, receipts, cash shifts.
+
+MILESTONE 6: Purchasing, receiving, suppliers, supplier balances.
+
+MILESTONE 7: Customers, CRM, credit, debts, payment allocation.
+
+MILESTONE 8: Expenses, cash management, financial reports, accounting.
+
+MILESTONE 9: Returns, promotions, pricing, stocktaking.
+
+MILESTONE 10: Analytics, employee management, tasks, assets, maintenance.
+
+MILESTONE 11: PWA, offline architecture, backup, restore.
+
+MILESTONE 12: Windows desktop edition and installer configuration.
+
+MILESTONE 13: Integration tests, performance optimization, security review.
+
+MILESTONE 14: Final product polish and documentation.
+
+At the end of each milestone:
+
+Review the architecture.
+
+Check existing files.
+
+Implement actual functionality.
+
+Run tests.
+
+Fix errors.
+
+Verify database integrity.
+
+Ensure previous modules still work.
+
+Update project documentation.
+
+Maintain a DEVELOPMENT_STATUS.md file.
+
+Maintain a PROJECT_ARCHITECTURE.md file.
+
+Maintain a DATABASE_SCHEMA.md file.
+
+Maintain a TEST_REPORT.md file.
+
+Maintain a ROADMAP.md file.
+
+Maintain a README.md file.
+
+Update these documents throughout development.
+
+40. STRICT AI STUDIO EXECUTION INSTRUCTIONS
+
+Important instructions for your development environment:
+
+Inspect the existing project before modifying it.
+
+Preserve working functionality.
+
+Do not replace the whole project unnecessarily.
+
+Create real files and components.
+
+Connect all features to actual application services.
+
+Use the available preview environment.
+
+Run the application frequently.
+
+Fix compilation errors immediately.
+
+Check browser console errors.
+
+Check database operations.
+
+Never claim a feature is complete if it is only a placeholder.
+
+Never use fake success messages.
+
+Never hide unfinished features behind functional-looking buttons.
+
+If a feature is not implemented, clearly label it as unavailable or under development.
+
+Do not remove previous functionality to make room for new functionality.
+
+Avoid generating unnecessarily large, unmaintainable files.
+
+Use reusable components and services.
+
+Ensure the application can be built and run from the documented commands.
+
+If context or execution limits are reached:
+
+Save all work.
+
+Update DEVELOPMENT_STATUS.md.
+
+Record the exact completed milestone.
+
+Record remaining tasks.
+
+Record known issues.
+
+Continue from the last verified state in the next development session.
+
+Do not restart from scratch.
+
+Do not pretend that an unfinished application is complete.
+
+41. FINAL DELIVERY REQUIREMENTS
+
+The final deliverable must include:
+
+A. Complete source code.
+
+B. Fully functioning supermarket management application.
+
+C. Professional Arabic RTL interface.
+
+D. French and English localization.
+
+E. Working POS system.
+
+F. Complete product and inventory management.
+
+G. Customer and supplier management.
+
+H. Debt and payment management.
+
+I. Purchasing and returns.
+
+J. Barcode and QR functionality.
+
+K. Expiration and batch management.
+
+L. Cash register and expense management.
+
+M. Reports and analytics.
+
+N. Backup and restore.
+
+O. PWA installation and offline operation.
+
+P. Windows desktop build configuration.
+
+Q. Database migrations.
+
+R. Automated tests.
+
+S. Technical documentation.
+
+T. Installation and user guide.
+
+Provide clear instructions for:
+
+Running the development version.
+
+Building the production PWA.
+
+Installing the PWA.
+
+Running offline.
+
+Building the Windows installer.
+
+Installing the desktop edition.
+
+Backing up data.
+
+Restoring data.
+
+Migrating application versions.
+
+42. DEFINITION OF DONE
+
+The application is not considered complete merely because the interface looks finished.
+
+A module is complete only when:
+
+Its interface exists.
+
+Its data model exists.
+
+Its database operations work.
+
+Its business logic works.
+
+It is connected to related modules.
+
+Its permissions work.
+
+Its error handling works.
+
+Its important tests pass.
+
+Its documentation is updated.
+
+The overall project is complete only when the main commercial workflows operate reliably from beginning to end.
+
+43. FINAL DIRECTIVE
+
+Build SUPERMARKET OS as a serious, professional, expandable commercial management platform.
+
+I want an application that can manage a real supermarket today and continue growing with the business over the coming years.
+
+Do not prioritize superficial visual complexity.
+
+Prioritize:
+
+Correctness.
+
+Data integrity.
+
+Reliability.
+
+Offline functionality.
+
+Speed.
+
+Excellent user experience.
+
+Maintainability.
+
+Extensibility.
+
+Security.
+
+Professional design.
+
+Use your engineering judgment to add any essential missing feature that would improve the operation of a real supermarket.
+
+Do not ask me to approve every small technical decision.
+
+Make sensible professional decisions, document them, and proceed.
+
+START BY INSPECTING THE PROJECT, DESIGNING THE ARCHITECTURE, AND CREATING THE FIRST WORKING FOUNDATION. THEN IMPLEMENT THE SYSTEM MILESTONE BY MILESTONE.
+
+DO NOT STOP AFTER CREATING A DASHBOARD. DO NOT STOP AFTER CREATING A POS MOCKUP. BUILD THE ACTUAL APPLICATION.

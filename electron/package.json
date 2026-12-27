@@ -1,0 +1,21 @@
+{
+  "name": "supermarket-os-desktop",
+  "version": "1.0.0",
+  "description": "SUPERMARKET OS Windows Desktop Edition (Electron + SQLite)",
+  "main": "dist-electron/main.js",
+  "private": true,
+  "scripts": {
+    "build:electron": "tsc -p tsconfig.json",
+    "start": "npm run build:electron && electron .",
+    "dist:win": "npm run build:electron && electron-builder --win --config electron-builder.yml"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.2"
+  }
+}

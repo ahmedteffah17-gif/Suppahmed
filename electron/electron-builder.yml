@@ -1,0 +1,26 @@
+appId: com.supermarketos.erp
+productName: SUPERMARKET OS
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist-electron/**/*
+  - from: ../dist
+    to: dist
+    filter:
+      - "**/*"
+  - package.json
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "SUPERMARKET-OS-Setup-${version}.exe"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
